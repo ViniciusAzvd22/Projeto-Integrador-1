@@ -3,3 +3,13 @@
 /package.json
 /pacote
 .env
+node_modules
+dist
+dist-ssr
+*.local
+logs
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
