@@ -1,0 +1,51 @@
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 0 4px;
+}
+
+.paginacao button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  color: #374151;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.paginacao button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.paginacao button:not(:disabled):hover {
+  background: #eef1f6;
+}
+
+.paginacao__grupo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.paginacao__reticencias {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.paginacao__numero {
+  min-width: 28px;
+  font-weight: 600;
+}
+
+.paginacao__numero--ativo {
+  background: #111827;
+  color: #fff;
+}
+
+.paginacao__numero--ativo:hover {
+  background: #111827;
+}

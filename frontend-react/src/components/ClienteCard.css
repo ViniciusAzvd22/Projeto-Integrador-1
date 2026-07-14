@@ -1,0 +1,44 @@
+.cliente-card {
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cliente-card__nome {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1a1a;
+}
+
+.cliente-card__badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #c9cfda;
+  color: #4b5563;
+  background: #f3f4f6;
+}
+
+.cliente-card__linha {
+  font-size: 13px;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+}
+
+.cliente-card__rotulo {
+  font-size: 11px;
+  color: #8a8f99;
+}
+
+.cliente-card__linha--icone {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}

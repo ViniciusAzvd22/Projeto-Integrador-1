@@ -1,0 +1,101 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    background: linear-gradient(rgb(7, 125, 203), rgb(7, 10, 170));
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+
+}
+.caixa-formulario{
+    display: flex;
+    width: 400px;
+    /*height: 600px;*/
+    background-color: #05b1ef5e;
+    box-shadow: 0 0 15px #0492c696;
+    border: 1px solid rgba(white, white, white, 0.6);
+    backdrop-filter: blur(16px);
+    padding: 35px;
+    flex-direction: column;
+}
+
+.formulario-login h2{
+    text-align: center;
+    font-size: 37px;
+    margin-top: 29px;
+    margin-bottom: 29px;
+    font-weight: bold;
+    font-family:Verdana, Geneva, Tahoma, sans-serif
+}
+.formulario-login{
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.caixa-input input{
+    width: 100%;
+    height: 50px;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.3);
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    padding: 0 15px;
+}
+.caixa-input input::placeholder{
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+.mensagem-erro{
+    color: #ffb3b3;
+    font-size: 14px;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+.lembrar-esqueci{
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.lembrar-esqueci input{
+    accent-color: #05b1ef5e;
+}
+.lembrar-esqueci a{
+    text-decoration: none;
+    color: white;
+}
+.lembrar-esqueci a:hover{
+    text-decoration: underline;
+}
+
+
+.formulario-login button{
+    width: 100%;
+    height: 50px;
+    background-color:  #0492c696;
+    font-size: 24px;
+    color: white;
+    border: none;
+    transition: all 0.75s ease;
+}
+.formulario-login button:hover{
+    text-shadow:
+         0 0 2px  rgba(255, 255, 255, 0.7),
+         0 0 3px  rgba(255, 255, 255, 0.5);
+    background-color: #0c6b8e5e;
+    cursor: pointer;
+    
+}

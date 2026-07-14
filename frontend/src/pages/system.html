@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/style_System.css">
+    <title>Sistema</title>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="botoes-sidebar">
+            <button onclick="mostrar_secao('dashboard')" id="button-dashboard">DASHBOARD</button>
+            <button onclick="mostrar_secao('estoque')" id="button-estoque">ESTOQUE</button>
+            <button onclick="mostrar_secao('pdv')" id="button-pdv">PDV</button>
+            <button onclick="sair()" id="button-sair">SAIR</button>
+        </div>
+    </nav>
+    <main>
+
+        <div id="dashboard" class="secao">
+            <h2>Dashboard</h2>
+            <p>Bem-vindo ao sistema de gestao, <span id="nome-usuario-logado"></span></p>
+            <div class="container">
+                <div class="baloes">
+                    <h3>Vendas hoje</h3>
+                    <h2 id="vendas-hoje">-x-</h2>
+                </div>
+                <div class="baloes">
+                    <h3>Faturamento Hoje</h3>
+                    <h2>R$ <span id="faturamento-hoje">0,00</span></h2>
+                </div>
+                <div class="baloes">
+                    <h3>Estoque total</h3>
+                    <h2 id="estoque-total">0</h2>
+                </div>
+                <div class="baloes">
+                    <h3>Estoque baixo</h3>
+                    <h2 id="estoque-baixo">-x-</h2>
+                    <p>Produtos abaixo do minimo</p>
+                </div>
+            </div>
+            <h2>Vendas de hoje</h2>
+            <div class="area-tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Referencia</th>
+                            <th>Cod. Barras</th>
+                            <th>Venda</th>
+                            <th>Vendedor</th>
+                            <th>Data da venda</th>
+                            <th>Peça</th>
+                            <th>Marca</th>
+                            <th>Preco</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="estoque" class="secao">
+            <h2>ESTOQUE</h2>
+            <div class="form-novo-produto">
+                <h3>Novo Produto</h3>
+                <div class="linha-form">
+                    <input type="text" id="novo-cod-barras" placeholder="Codigo de barras">
+                    <input type="text" id="novo-nome" placeholder="Nome do produto">
+                    <input type="text" id="novo-marca" placeholder="Marca">
+                    <input type="text" id="novo-setor" placeholder="Setor">
+                    <input type="text" id="novo-referencia" placeholder="Referencia/Aplicacao">
+                    <input type="number" id="novo-preco-compra" placeholder="Preco de compra" min="0" step="0.01">
+                    <input type="number" id="novo-preco-venda" placeholder="Preco de venda" min="0" step="0.01">
+                    <input type="number" id="novo-estoque" placeholder="Estoque inicial" min="0">
+                    <input type="number" id="novo-estoque-minimo" placeholder="Estoque minimo" min="0">
+                    <button id="botao-novo-produto">Adicionar</button>
+                </div>
+            </div>
+            <div class="area-tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cod. Barras</th>
+                            <th>Nome</th>
+                            <th>Marca</th>
+                            <th>Setor</th>
+                            <th>Referencia</th>
+                            <th>Preco Compra</th>
+                            <th>Preco Venda</th>
+                            <th>Estoque</th>
+                            <th>Estoque Min.</th>
+                            <th>Acoes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela-estoque">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="pdv" class="secao">
+
+            <div class="container-adicionar">
+                <h1>Adicionar Produto</h1>
+                <div class="campo-pesquisa">
+                    <form class="form-codigo-barras" id="form-codigo-barras">
+                        <input type="text" id="codigo-barras" placeholder="Digite ou escaneie o codigo de barras" autofocus>
+                    </form>
+                    <p>Use o leitor do codigo de barras ou digite manualmente</p>
+                    <form class="form-descricao" onsubmit="return false;">
+                        <input type="text" id="descricao-produto" placeholder="Digite o nome ou marca do produto, ou modelo do carro" autocomplete="off">
+                    </form>
+                    <div class="dropdown-produto" id="dropdown">
+                    </div>
+                </div>
+                <div class="campo-carrinho">
+                    <div class="cabecalho">
+                        <h2>Carrinho</h2>
+                    </div>
+
+                    <div class="carrinho" id="carrinho">
+                    </div>
+                </div>
+            </div>
+            <div class="container-info_venda_confirm">
+                <div class="container-venda">
+                    <div class="info-venda">
+                        <h2>Informações da Venda</h2>
+                        <form class="form-info-venda" onsubmit="return false;">
+                            <label for="vendedores">Vendedor*</label>
+                            <br>
+                            <select id="vendedores">
+                                <option value="" disabled selected>Selecione um vendedor</option>
+                            </select>
+                            <br>
+                            <label for="campo-cliente">Cliente*</label>
+                            <br>
+                            <input type="text" id="campo-cliente" autocomplete="off">
+                            <div class="dropdown-produto" id="dropdown-cliente"></div>
+                            <br>
+                            <label for="metodo-pagamento">Metodo de pagamento*</label>
+                            <br>
+                            <select id="metodo-pagamento">
+                                <option value="" disabled selected>Selecione</option>
+                                <option value="Especie">Especie</option>
+                                <option value="Pix">Pix</option>
+                                <option value="Cartao credito">Cartao credito</option>
+                            </select>
+                        </form>
+                    </div>
+                <div class="resumo-venda">
+                    <h2>Resumo</h2>
+                    <div class="venda-sub-total">
+                        <p>Sub-Total</p>
+                        <p>R$ <span id="valor-sub-total">0.00</span></p>
+                    </div>
+                    <h2>Desconto adicional (R$)</h2>
+                    <input type="number" min="0" id="desconto-adicional" value="0">
+                    <hr>
+                    <div class="venda-total">
+                        <p>TOTAL</p>
+                        <p>R$ <span id="valor-total">0.00</span></p>
+                    </div>
+                </div>
+            </div>
+                <div class="confirmar-esvaziar">
+                    <button class="limpar-carrinho" id="botao-limpar-carrinho">Limpar Carrinho</button>
+                    <button class="finalizar-venda" id="botao-finalizar-venda">Finalizar Venda</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <script src="../scripts/system.js"></script>
+    <noscript>alert("erro");</noscript>
+</body>
+</html>

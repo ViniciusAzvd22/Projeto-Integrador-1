@@ -1,0 +1,52 @@
+.produto-resultado {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.produto-resultado:hover {
+  background: #f5f7fb;
+}
+
+.produto-resultado__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.produto-resultado__nome {
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.produto-resultado__detalhe {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.produto-resultado__valores {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.produto-resultado__preco {
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.produto-resultado__estoque {
+  font-size: 12px;
+  color: #2f6fed;
+}

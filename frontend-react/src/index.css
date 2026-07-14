@@ -1,0 +1,17 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.btn.btn--primary {
+  background: #2f6fed !important;
+  color: #fff !important;
+}
+
+.btn.btn--primary:hover {
+  opacity: 0.95;
+}

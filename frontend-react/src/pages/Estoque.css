@@ -1,0 +1,127 @@
+.estoque {
+  flex: 1;
+  padding: 28px 32px;
+  box-sizing: border-box;
+}
+
+.estoque__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.estoque__header h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #1a1a1a;
+}
+
+.estoque__header p {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.estoque .search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #d7dbe3;
+  border-radius: 8px;
+  padding: 6px 6px 6px 14px;
+  margin-bottom: 20px;
+}
+
+.search-bar__icone {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.estoque .search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.estoque .search-bar button {
+  background: #eef1f6;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #374151;
+}
+
+.estoque__tabela-wrap {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.estoque__tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.estoque__tabela thead th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.estoque__tabela tbody td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #1f2937;
+  border-bottom: 1px solid #f0f1f4;
+  vertical-align: top;
+}
+
+.estoque__tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.estoque__marca {
+  font-weight: 700;
+}
+
+.estoque__editar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #f5b90a;
+  color: #1a1a1a;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.estoque__vazio {
+  padding: 24px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.content .btn.btn--primary,
+.estoque .btn.btn--primary {
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}

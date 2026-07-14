@@ -1,0 +1,53 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: sistema-vendas-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sistema_vendas
+      MYSQL_USER: sistema
+      MYSQL_PASSWORD: sistema123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sistema-vendas-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT_SERVER: 6700
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_DATABASE: sistema_vendas
+    ports:
+      - "6710:6700"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend-react
+      dockerfile: Dockerfile
+    container_name: sistema-vendas-frontend
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: http://localhost:6710
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
